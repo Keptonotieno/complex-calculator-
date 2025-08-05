@@ -1,0 +1,242 @@
+       /* ==================== COMPLEX CALCULATOR STYLING ==================== */
+        
+        /* Global reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        /* Main calculator container - larger for scientific functions */
+        .calculator {
+            background: #1a1a1a;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            width: 450px;
+            max-width: 100%;
+            border: 1px solid #333;
+        }
+
+        /* Header section with mode toggles and memory indicators */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #2d2d2d;
+            border-radius: 10px;
+        }
+
+        /* Mode toggle buttons (DEG/RAD) */
+        .mode-toggle {
+            display: flex;
+            gap: 5px;
+        }
+
+        .mode-btn {
+            padding: 5px 10px;
+            background: #444;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 0.8em;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mode-btn.active {
+            background: #007acc;
+        }
+
+        /* Memory indicator */
+        .memory-indicator {
+            color: #ffa500;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        /* Enhanced display section with history */
+        .display-section {
+            background: #000;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 2px solid #333;
+        }
+
+        /* Expression history display */
+        .history-display {
+            color: #888;
+            font-size: 1em;
+            text-align: right;
+            min-height: 25px;
+            margin-bottom: 5px;
+            word-wrap: break-word;
+        }
+ /* Main result display */
+        .main-display {
+            color: #fff;
+            font-size: 2.5em;
+            text-align: right;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            word-wrap: break-word;
+            overflow: hidden;
+        }
+
+        /* Button grid - expanded for scientific functions */
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+        }
+
+        /* Base button styling */
+        button {
+            padding: 15px 8px;
+            font-size: 1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Button categories with distinct colors */
+        .number {
+            background: #4a4a4a;
+            color: #fff;
+        }
+
+        .number:hover {
+            background: #5a5a5a;
+            transform: translateY(-1px);
+        }
+
+        .operator {
+            background: #ff6b35;
+            color: #fff;
+        }
+
+        .operator:hover {
+            background: #ff7f50;
+            transform: translateY(-1px);
+        }
+
+        .function {
+            background: #007acc;
+            color: #fff;
+            font-size: 0.9em;
+        }
+
+        .function:hover {
+            background: #0088dd;
+            transform: translateY(-1px);
+        }
+
+        .memory {
+            background: #28a745;
+            color: #fff;
+        }
+
+        .memory:hover {
+            background: #32cd32;
+            transform: translateY(-1px);
+        }
+
+        .equals {
+            background: #dc3545;
+            color: #fff;
+            grid-column: span 2;
+        }
+
+        .equals:hover {
+            background: #e55665;
+            transform: translateY(-1px);
+        }
+
+        .clear {
+            background: #ffd700;
+            color: #000;
+        }
+
+        .clear:hover {
+            background: #ffed4e;
+            transform: translateY(-1px);
+        }
+
+        /* Special button sizes */
+        .wide {
+            grid-column: span 2;
+        }
+
+        .tall {
+            grid-row: span 2;
+        }
+
+        /* Button press animation */
+        button:active {
+            transform: translateY(0px);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Ripple effect for button presses */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Error state styling */
+        .error {
+            color: #ff4444 !important;
+        }
+
+        /* Responsive design for smaller screens */
+        @media (max-width: 500px) {
+            .calculator {
+                width: 95%;
+                padding: 15px;
+            }
+            
+            .buttons {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 6px;
+            }
+            
+            button {
+                padding: 12px 6px;
+                font-size: 0.9em;
+            }
+            
+            .main-display {
+                font-size: 2em;
+            }
+        }
+    
